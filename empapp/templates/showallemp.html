@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show All</title>
+    <style>
+    table, tr, th, td {
+        border: 2px solid red;
+        border-collapse: collapse;
+    }
+
+    table {
+        width: 80%;
+        background-color: bisque;
+    }
+
+     th, td {
+        padding: 6px;
+        text-align: left;
+    }
+    </style>
+</head>
+<body>  
+    <center>
+    <form style="margin: 2%;" action="{%url 'GetShowAllPage'%}">
+        
+        <input type="search" placeholder="Enter Employee EmpID" name="empID" required>
+        <button formaction="{%url 'GetSearchPage'%}" type="submit" style="background-color: blue;color: black;">Search</button>
+        <button  formnovalidate formaction="{%url 'GetShowAllPage'%}" type="submit" style="background-color: greenyellow;color: black;">Show All</button>
+        <button formnovalidate formaction="{%url 'GetEmpPage'%}"  type="submit" style="background-color: red;color: black;">Back EmpPage</button>
+    </form>
+    </center>
+
+    <center>
+    <h2>Employee Data</h2>
+   
+    <table>
+        <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Department</th>
+            <th>Salary</th>
+            <th>City</th>
+            <th>Created At</th>
+            <th>Updated At</th>
+            <th>Action</th>
+
+        </tr>
+
+        {%for edb in empdb%}
+        <tr>
+            <td>{{edb.EmpID}}</td>
+            <td>{{edb.Name}}</td>
+            <td>{{edb.Department}}</td>
+            <td>{{edb.Salary}}</td>
+            <td>{{edb.City}}</td>
+            <td>{{edb.Createdat}}</td>
+            <td>{{edb.updatedat}}</td>
+            <td><a href="{%url 'GetUpdatePage'%}">Update</a> <a href="{%url 'DeletePage' edb.EmpID%}">Delete</a></td>
+        </tr>
+        {%endfor%}
+    </table>
+    </center>
+
+</body>
+</html>

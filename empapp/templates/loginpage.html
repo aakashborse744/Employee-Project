@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emp</title>
+ </head>
+<body>
+    <center>
+    {%if msg%}
+    <h2 style="color: blue;">{{msg}}</h2>
+    {%endif%}
+    <form style="padding: 3%;" action="{% url 'EmployeeInfo'%}">
+        EmpID : <input type="text" placeholder="Enter EmployeeID" name="empID" required><br><br>
+        Name : <input type="text" placeholder="Enter Employee Name" name="empname" required><br><br>
+        Department : <input type="text" placeholder="Enter Employee Department" name="Depa" required><br><br>
+        Salary :  <input type="text" placeholder="Enter Employee Salary" name="salary" required><br><br>
+        City   :  <input type="text" placeholder="Enter Employee City" name="city" required><br><br>
+        <input type="submit" value="Register" required>
+        <button type="submit" formnovalidate formaction="{%url 'GetShowAllPage'%}">Back All Emp</button>
+    </form>
+    </center>
+</body>
+</html>

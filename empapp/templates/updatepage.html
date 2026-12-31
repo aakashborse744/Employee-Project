@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emp</title>
+    <style>
+        .msg{animation: hide 0s 5s forwards;}
+        @keyframes hide { to {visibility: hidden;}
+            
+        }
+    </style>
+ </head>
+<body>
+    <center>
+    {%if msg%}
+    <h2 class="msg" style="color: blue;">{{msg}}</h2>
+    {%endif%}
+    <form style="padding: 3%;" action="{% url 'UpdatePage'%}" method="post">
+        {%csrf_token%}
+        EmpID : <input type="text" placeholder="Enter EmployeeID" name="empID" value="{{empdb.EmpID}}" required><br><br>
+        Name : <input type="text"  name="empname" value="{{empdb.Name}}" required><br><br>
+        Department : <input type="text"  name="Depa" value="{{empdb.Department}}" required><br><br>
+        Salary :  <input type="text"  name="salary" value="{{empdb.Salary}}" required><br><br>
+        City   :  <input type="text"  name="city" value="{{empdb.City}}" required><br><br>
+       
+        <button type="submit" formnovalidate formaction="{%url 'GetShowUpdatePage'%}">Show Emp</button>
+        <button type="submit" formnovalidate formaction="{%url 'UpdatePage'%}">Update Emp</button>
+    </form>
+    </center>
+</body>
+</html>
